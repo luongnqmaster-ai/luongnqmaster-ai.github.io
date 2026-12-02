@@ -1,4 +1,4 @@
-/* Pháp Bảo – mã dùng chung */
+/* Tàng Kinh Các – mã dùng chung */
 (function(){
   var LS={get:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
   window.PB={LS:LS};
