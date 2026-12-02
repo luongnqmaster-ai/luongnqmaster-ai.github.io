@@ -265,3 +265,18 @@ ul.ml li.miss .ml-h b{color:var(--ink2)}
 .mlbox::before{content:"";position:absolute;inset:4px;border:1px solid var(--rule);pointer-events:none}
 .mlbox b{display:block;font:700 21px var(--serif);color:var(--son)}[data-theme=dem] .mlbox b{color:var(--gold2)}
 .mlbox span{font-size:14.5px;color:var(--ink2)}
+
+/* ---- Kho 4: song ngữ Hán – Việt ---- */
+.k.k4 .seal{background:var(--son)}
+.txt.bil .bi{padding:.55rem 0 .7rem;border-bottom:1px dashed color-mix(in srgb,var(--gold) 35%,transparent)}
+.txt.bil .bi:last-child{border-bottom:0}
+.txt.bil .han{font-family:"Noto Serif TC","Noto Serif CJK TC","Songti TC","PMingLiU",serif;font-size:1.12em;letter-spacing:.03em;line-height:1.6;color:var(--son);margin:0 0 .25rem}
+.txt.bil .vi{margin:0;line-height:1.7}
+.txt.bil .bi.h .han,.txt.bil .bi.h .vi{font-weight:600}
+.txt.bil h2.mulu{font-size:1.05rem;margin:1.6rem 0 .4rem;color:var(--son);text-align:center}
+.bimode{display:flex;gap:.35rem;justify-content:center;margin:.4rem 0 1rem}
+.bimode button{border:1px solid color-mix(in srgb,var(--gold) 60%,transparent);background:transparent;color:inherit;border-radius:999px;padding:.3rem .8rem;font:inherit;font-size:.85rem;cursor:pointer}
+.bimode button.on{background:var(--son);color:#fff;border-color:var(--son)}
+.k4[data-bm="han"] .vi{display:none}
+.k4[data-bm="vi"] .han{display:none}
+.k4[data-bm="vi"] .bi:not(:has(.vi)) .han{display:block;opacity:.6}

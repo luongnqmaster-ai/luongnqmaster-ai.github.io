@@ -64,3 +64,11 @@
   fill('bmList',LS.get('pb-bm',[]),'Chưa có đánh dấu. Khi đọc, bấm biểu tượng dải lụa ở trên cùng.');
   fill('recList',LS.get('pb-rec',[]),'Chưa đọc trang nào.');
 })();
+
+/* Kho 4: chuyển Song ngữ / Chỉ Hán / Chỉ Việt, nhớ lựa chọn */
+document.addEventListener('DOMContentLoaded',function(){
+  var art=document.querySelector('.k4');if(!art)return;
+  var bm='both';try{bm=localStorage.getItem('bm')||'both'}catch(e){}
+  function set(v){art.setAttribute('data-bm',v);document.querySelectorAll('.bimode button').forEach(function(b){b.classList.toggle('on',b.dataset.bm===v)});try{localStorage.setItem('bm',v)}catch(e){}}
+  set(bm);document.querySelectorAll('.bimode button').forEach(function(b){b.addEventListener('click',function(){set(b.dataset.bm)})});
+});
