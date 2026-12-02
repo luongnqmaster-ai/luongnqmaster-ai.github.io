@@ -1,0 +1,10 @@
+(function(){var mins=10,left=600,total=600,t=null,run=false,ac=null;var el=function(i){return document.getElementById(i)};var C=565.5;
+function bell(n){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();var tt=ac.currentTime;for(var k=0;k<(n||1);k++){[[220,1],[440,.5],[660,.3],[551,.25]].forEach(function(h){var o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=h[0]*1.5;g.gain.setValueAtTime(0,tt+k*2.6);g.gain.linearRampToValueAtTime(.35*h[1],tt+k*2.6+.02);g.gain.exponentialRampToValueAtTime(.0001,tt+k*2.6+6);o.connect(g);g.connect(ac.destination);o.start(tt+k*2.6);o.stop(tt+k*2.6+6.2)})}}catch(e){}}
+function fmt(s){return Math.floor(s/60)+':'+('0'+s%60).slice(-2)}
+function show(){el('medTime').textContent=fmt(left);el('prg').style.strokeDashoffset=C*(1-left/total)}
+[].forEach.call(document.querySelectorAll('#durs button'),function(b){b.onclick=function(){if(run)return;mins=+b.dataset.m;total=left=mins*60;[].forEach.call(b.parentNode.children,function(x){x.classList.toggle('on',x===b)});show()}});
+var wl=null;function stop(done){clearInterval(t);run=false;el('medGo').textContent=done?'Bắt đầu lại':'Tiếp tục';el('medState').textContent=done?'Viên mãn – Sādhu!':'Tạm dừng';el('breath').classList.remove('on');if(wl){wl.release();wl=null}}
+el('medGo').onclick=function(){if(run){stop(false);return}if(left<=0){left=total;show()}run=true;bell(1);el('medGo').textContent='Tạm dừng';el('medState').textContent='Đang thiền';el('breath').classList.add('on');
+if(navigator.wakeLock)navigator.wakeLock.request('screen').then(function(l){wl=l}).catch(function(){});
+var end=Date.now()+left*1000;t=setInterval(function(){var nl=Math.max(0,Math.round((end-Date.now())/1000));if(el('medInt').checked&&nl!==left&&nl>0&&(total-nl)%300===0)bell(1);left=nl;show();if(left<=0){stop(true);bell(3);if(navigator.vibrate)navigator.vibrate([300,200,300])}},250)};
+el('medReset').onclick=function(){stop(false);left=total;show();el('medState').textContent='Sẵn sàng';el('medGo').textContent='Bắt đầu'};show()})();
