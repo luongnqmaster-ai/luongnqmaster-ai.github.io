@@ -280,3 +280,12 @@ ul.ml li.miss .ml-h b{color:var(--ink2)}
 .k4[data-bm="han"] .vi{display:none}
 .k4[data-bm="vi"] .han{display:none}
 .k4[data-bm="vi"] .bi:not(:has(.vi)) .han{display:block;opacity:.6}
+@media (max-width:420px){.brand{font-size:17px;gap:7px;padding:0 6px;white-space:nowrap}.brand .lotus{width:26px;height:26px}}
+@media (max-width:350px){.brand{font-size:15px}}
+#verse .board{position:relative}
+.vnav{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;border:1px solid color-mix(in srgb,var(--gold) 70%,transparent);background:color-mix(in srgb,#000 18%,transparent);color:var(--gold);font:600 24px/1 var(--serif);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0 0 3px}
+.vnav.prev{left:6px}.vnav.next{right:6px}
+.vnav:disabled{opacity:.3;cursor:default}
+.vnav:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+#vText{transition:opacity .16s}#vText.fade{opacity:0}
+#verse #vText,#verse .vs{padding-inline:30px}
