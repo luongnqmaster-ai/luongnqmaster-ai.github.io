@@ -86,3 +86,8 @@ document.addEventListener('DOMContentLoaded',function(){
     e.preventDefault();has(x.href).then(function(ok){if(ok)location.href=a.href;else toast('Trang này chưa được lưu. Mở lại khi có mạng, hoặc vào Thêm › Tải thư viện về máy.')});
   },true);
 })();
+
+/* Mở đúng câu kệ khi đi từ trang chủ (#kc-N): cuộn tới, tô nền nhẹ */
+(function(){function go(){var h=location.hash;if(!/^#kc-\d+$/.test(h))return;var el=document.getElementById(h.slice(1));if(!el)return;
+  el.scrollIntoView({block:'center'});el.classList.add('hit');setTimeout(function(){el.classList.remove('hit')},4000)}
+  window.addEventListener('load',function(){setTimeout(go,50)});window.addEventListener('hashchange',go)})();

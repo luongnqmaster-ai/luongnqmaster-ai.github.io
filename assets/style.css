@@ -305,3 +305,6 @@ a:active,button:active{opacity:.7}
 .btn:disabled{opacity:.55;cursor:default}
 #verse .board{touch-action:pan-y;user-select:none;-webkit-user-select:none}
 #vText{will-change:transform}
+.txt .kc{scroll-margin-top:90px;border-radius:6px;transition:background-color 1.2s}
+.txt .kc.hit{background-color:color-mix(in srgb,var(--gold) 28%,transparent);box-shadow:0 0 0 6px color-mix(in srgb,var(--gold) 28%,transparent)}
+.hs + .resume{margin-top:22px}
