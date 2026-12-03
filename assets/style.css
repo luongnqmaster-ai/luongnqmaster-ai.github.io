@@ -303,3 +303,5 @@ a:active,button:active{opacity:.7}
 @keyframes dlsh{from{background-position:-60px 0}to{background-position:200px 0}}
 @media (prefers-reduced-motion:reduce){.dlist li[data-state="running"] .prog i{animation:none}}
 .btn:disabled{opacity:.55;cursor:default}
+#verse .board{touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#vText{will-change:transform}
