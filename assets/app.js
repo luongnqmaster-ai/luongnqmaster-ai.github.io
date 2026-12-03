@@ -83,6 +83,6 @@ document.addEventListener('DOMContentLoaded',function(){
     if(navigator.onLine)return;var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target==='_blank')return;
     var x=new URL(a.href,location.href);if(x.origin!==location.origin)return;
     if(x.pathname===location.pathname&&x.hash)return;
-    e.preventDefault();has(x.href).then(function(ok){if(ok)location.href=a.href;else toast('Trang này chưa được lưu. Mở lại khi có mạng, hoặc bấm «Lưu để đọc offline» ở mục lục sách.')});
+    e.preventDefault();has(x.href).then(function(ok){if(ok)location.href=a.href;else toast('Trang này chưa được lưu. Mở lại khi có mạng, hoặc vào Thêm › Tải thư viện về máy.')});
   },true);
 })();

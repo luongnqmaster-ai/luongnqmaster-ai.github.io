@@ -291,3 +291,10 @@ ul.ml li.miss .ml-h b{color:var(--ink2)}
 #verse #vText,#verse .vs{padding-inline:30px}
 #offbar{position:fixed;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom));z-index:30;background:#3a2a1f;color:#f6e7c8;font-size:13px;text-align:center;padding:6px 10px}
 a:active,button:active{opacity:.7}
+.dlist li.dl{display:flex;align-items:center;gap:12px;padding:14px 16px}
+.dlist li.dl>div{flex:1;min-width:0}
+.dlist small{display:block}
+.prog{height:5px;border-radius:3px;background:color-mix(in srgb,var(--gold) 25%,transparent);margin:8px 0 4px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--son);transition:width .3s}
+.dlist li.ok .prog i{background:#4f7a3a}
+.dlist .btn{white-space:nowrap}
