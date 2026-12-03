@@ -7,7 +7,7 @@ if(I.ev.length){var t=document.getElementById('tTag');t.textContent=I.ev.map(fun
 for(var i=1;i<60;i++){var d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i),J=AmLich.info(d);if(J.up||J.le){document.getElementById('nextEv').textContent=(J.le?J.ev.filter(function(e){return e.k==='le'})[0].t:'Ngày giới')+(i===1?' vào ngày mai':' sau '+i+' ngày');break}}
 // lời Phật hôm nay
 fetch('/data/dhp.json').then(function(r){return r.json()}).then(function(V){var day=Math.floor((Date.UTC(now.getFullYear(),now.getMonth(),now.getDate()))/864e5);
-var hist=[day%V.length],pos=0,bq=document.getElementById('vText'),src=document.getElementById('vSrc'),P=document.getElementById('vPrev'),N=document.getElementById('vNext');
+var hist=[Math.floor(Math.random()*V.length)],pos=0,bq=document.getElementById('vText'),src=document.getElementById('vSrc'),P=document.getElementById('vPrev'),N=document.getElementById('vNext');
 function show(k){var v=V[k];bq.classList.add('fade');setTimeout(function(){bq.textContent=v.l.join('\n').replace(/\s*"\s*$/,'');src.innerHTML='Kinh Pháp Cú, kệ '+v.n+(v.ph?', '+v.ph.replace(/^[IVXL]+[.\s-]+/,''):'')+'<br>Hòa thượng Thích Minh Châu dịch – <a href="/k1/u-kinh-tieubo1-tieubo-00/">đọc trọn bộ</a>';bq.classList.remove('fade')},pos||hist.length>1?160:0);P.disabled=pos===0}
 function next(){if(pos<hist.length-1){pos++}else{var k;do{k=Math.floor(Math.random()*V.length)}while(hist.indexOf(k)>=0&&hist.length<V.length);hist.push(k);pos=hist.length-1}show(hist[pos])}
 function prev(){if(pos>0){pos--;show(hist[pos])}}
