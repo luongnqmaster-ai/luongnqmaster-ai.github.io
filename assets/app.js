@@ -72,3 +72,17 @@ document.addEventListener('DOMContentLoaded',function(){
   function set(v){art.setAttribute('data-bm',v);document.querySelectorAll('.bimode button').forEach(function(b){b.classList.toggle('on',b.dataset.bm===v)});try{localStorage.setItem('bm',v)}catch(e){}}
   set(bm);document.querySelectorAll('.bimode button').forEach(function(b){b.addEventListener('click',function(){set(b.dataset.bm)})});
 });
+
+/* Offline: báo rõ, và chặn mở trang chưa lưu thay vì treo */
+(function(){
+  var toast=window.PB.toast;
+  function bar(){var b=document.getElementById('offbar');if(!navigator.onLine){if(!b){b=document.createElement('div');b.id='offbar';b.textContent='Đang không có mạng – chỉ mở được trang đã đọc hoặc đã lưu';document.body.appendChild(b)}}else if(b){b.remove()}}
+  window.addEventListener('online',bar);window.addEventListener('offline',bar);document.addEventListener('DOMContentLoaded',bar);
+  function has(u){return new Promise(function(ok){if(!('caches' in window))return ok(true);var x=new URL(u,location.href);x.search='';x.hash='';caches.match(x.href).then(function(m){ok(!!m)}).catch(function(){ok(true)})})}
+  document.addEventListener('click',function(e){
+    if(navigator.onLine)return;var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target==='_blank')return;
+    var x=new URL(a.href,location.href);if(x.origin!==location.origin)return;
+    if(x.pathname===location.pathname&&x.hash)return;
+    e.preventDefault();has(x.href).then(function(ok){if(ok)location.href=a.href;else toast('Trang này chưa được lưu. Mở lại khi có mạng, hoặc bấm «Lưu để đọc offline» ở mục lục sách.')});
+  },true);
+})();

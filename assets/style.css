@@ -289,3 +289,5 @@ ul.ml li.miss .ml-h b{color:var(--ink2)}
 .vnav:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 #vText{transition:opacity .16s}#vText.fade{opacity:0}
 #verse #vText,#verse .vs{padding-inline:30px}
+#offbar{position:fixed;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom));z-index:30;background:#3a2a1f;color:#f6e7c8;font-size:13px;text-align:center;padding:6px 10px}
+a:active,button:active{opacity:.7}
