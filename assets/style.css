@@ -298,3 +298,8 @@ a:active,button:active{opacity:.7}
 .prog i{display:block;height:100%;width:0;background:var(--son);transition:width .3s}
 .dlist li.ok .prog i{background:#4f7a3a}
 .dlist .btn{white-space:nowrap}
+.dlist li.busy .btn{opacity:.75}
+.dlist li[data-state="running"] .prog i{background-image:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);background-size:60px 100%;animation:dlsh 1.2s linear infinite}
+@keyframes dlsh{from{background-position:-60px 0}to{background-position:200px 0}}
+@media (prefers-reduced-motion:reduce){.dlist li[data-state="running"] .prog i{animation:none}}
+.btn:disabled{opacity:.55;cursor:default}
