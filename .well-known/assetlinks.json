@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "vn.tumigroup.tangkinhcac",
+        "sha256_cert_fingerprints": ["D0:51:AE:F1:3B:E0:26:23:B3:F8:AB:49:9C:3A:87:A6:77:D9:9B:2B:DC:30:DC:BC:99:FD:81:F1:55:B8:69:C1"]
+      }
+    }]
