@@ -1,8 +1,15 @@
-[{
-      "relation": ["delegate_permission/common.handle_all_urls"],
-      "target": {
-        "namespace": "android_app",
-        "package_name": "vn.tumigroup.tangkinhcac",
-        "sha256_cert_fingerprints": ["D0:51:AE:F1:3B:E0:26:23:B3:F8:AB:49:9C:3A:87:A6:77:D9:9B:2B:DC:30:DC:BC:99:FD:81:F1:55:B8:69:C1"]
-      }
-    }]
+[
+ {
+  "relation": [
+   "delegate_permission/common.handle_all_urls"
+  ],
+  "target": {
+   "namespace": "android_app",
+   "package_name": "vn.tumigroup.tangkinhcac",
+   "sha256_cert_fingerprints": [
+    "D0:51:AE:F1:3B:E0:26:23:B3:F8:AB:49:9C:3A:87:A6:77:D9:9B:2B:DC:30:DC:BC:99:FD:81:F1:55:B8:69:C1",
+    "B1:F9:14:DA:67:84:69:E1:F8:5D:C4:1F:7F:B7:F4:9B:0D:85:27:3D:26:6A:93:51:59:F9:C3:73:14:96:22:C8"
+   ]
+  }
+ }
+]
